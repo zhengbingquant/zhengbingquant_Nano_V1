@@ -1,110 +1,125 @@
-
-
 # zhengbingquant_Nano_V1
 
-Enlace de YouTube: https://youtu.be/o9jtSHh7a54?si=MYGmc70yYvMOVar3
+[English](README.md) | **Español**
 
-Enlace de Bilibili: https://www.bilibili.com/video/BV1T5aczyE8L/?vd_source=7e806c69a8d91200bb913d5da4bf505b
+[YouTube](https://youtu.be/o9jtSHh7a54?si=MYGmc70yYvMOVar3) · [Bilibili (哔哩哔哩)](https://www.bilibili.com/video/BV1T5aczyE8L/?vd_source=7e806c69a8d91200bb913d5da4bf505b)
 
-**Placa de desarrollo DIY ATmega328P (Compatible con Arduino Nano) con USB-C**
+**Monta tu propia placa de desarrollo con ATmega328P y USB-C, compatible con Arduino Nano**
 
-![Nano Board](3.%20Docs/photos/nano.PNG)
-
-<br>
-
-**Diagrama Esquemático**
-![Schematic](3.%20Docs/photos/zhengbingquant_Nano_V1_schematic.png)
+![Placa zhengbingquant_Nano_V1 con conector USB-C](3.%20Docs/photos/nano.PNG)
 
 <br>
 
-**Diseño de PCB**
-![PCB Layout](3.%20Docs/photos/pcb_layout.png)
+**Esquema eléctrico** ([PDF](1.%20Hardware/zhengbingquant_Nano_V1_schematic.pdf))
+
+![Esquema eléctrico de la placa, con el ATmega328P, el conversor USB a serie y los reguladores de tensión](3.%20Docs/photos/zhengbingquant_Nano_V1_schematic.png)
+
+<br>
+
+**Diseño de la placa de circuito impreso (PCB)**
+
+![Distribución de los componentes, las pistas y los pines de la placa](3.%20Docs/photos/pcb_layout.png)
 
 ---
 
-## Descripción General
+## Descripción general
 
-**zhengbingquant_Nano_V1** es una placa de desarrollo completamente DIY diseñada alrededor del **microcontrolador ATmega328P**, pensada para principiantes interesados en el diseño de PCBs, microcontroladores y electrónica. Esta placa cuenta con un **conector USB-C moderno**, reguladores de voltaje integrados y es **compatible con sketchs y escudos de Arduino Nano**.
+La **zhengbingquant_Nano_V1** es una placa de desarrollo basada en el **microcontrolador ATmega328P**. Cuenta con un conector **USB-C** y reguladores de tensión integrados. Puedes usarla con los programas (*sketches*) y las placas de expansión (*shields*) de Arduino Nano.
 
-Esta es mi primera placa de circuito impreso (PCB) diseñada por mí como entusiasta de la electrónica de secundaria, con el objetivo de ayudar a los principiantes a aprender diseño de hardware mientras exploran proyectos con microcontroladores.
+Diseñé esta placa, mi primera PCB, cuando estudiaba en secundaria. Me apasionaba la electrónica y quería ayudar a otros principiantes a diseñar sus propios circuitos y a programar microcontroladores.
 
-> ⚠️ **Aviso legal:** Esta placa es **compatible con Arduino Nano**, pero **no está fabricada, respaldada ni afiliada con Arduino**.
+> ⚠️ Esta placa es **compatible con Arduino Nano**. Arduino no la fabrica ni la respalda y no tiene relación con este proyecto.
 
 ---
 
-## Características y Especificaciones
+## Características y especificaciones
 
 | Característica | Especificación |
-|-----------------|----------------|
+|----------------|----------------|
 | **Microcontrolador (MCU)** | ATmega328P |
-| **Arquitectura** | 8-bit AVR RISC |
-| **Velocidad del reloj** | 16 MHz |
-| **Memoria Flash** | 32 KB (2 KB utilizados por el bootloader) |
+| **Arquitectura** | AVR RISC de 8 bits |
+| **Frecuencia de reloj** | 16 MHz |
+| **Memoria flash** | 32 KB (2 KB reservados para el gestor de arranque) |
 | **SRAM** | 2 KB |
 | **EEPROM** | 1 KB |
-| **Pines de E/S Digital** | 14 (PWM: 6) |
-| **Entradas Analógicas** | 6 |
-| **USB a Serie** | CH340C (conector USB-C) |
-| **Reguladores de Voltaje** | 5V & 3.3V |
-| **Entrada VIN** | 7–12V recomendado |
-| **Cabezales de Pines** | Macho estándar (compatible con protoboard) |
-| **LED Integrado** | Pin 13 |
-| **Tamaños de Paquetes SMD** | Principalmente 0806 (amigable para principiantes) |
-| **Factor de Forma** | Compatible con Arduino Nano |
+| **Pines digitales de entrada y salida** | 14, de los cuales 6 admiten PWM |
+| **Entradas analógicas** | 8 (A0–A7) |
+| **Conversor USB a serie** | CH340C (conector USB-C) |
+| **Reguladores de tensión** | 5 V y 3,3 V |
+| **Tensión de entrada recomendada (VIN)** | De 7 a 12 V |
+| **Conectores** | Tiras de pines macho estándar para placas de pruebas (*protoboards*) |
+| **LED integrado** | Pin 13 |
+| **Encapsulados SMD** | 0805 para los condensadores, los LED y la mayoría de las resistencias. Las resistencias R1–R4 son de tamaño 0603. |
+| **Formato** | Compatible con Arduino Nano |
 
 ---
 
-## Guía Paso a Paso
+## Guía paso a paso
 
-### 1. Soldar la Placa
-- Comienza con los **componentes SMD** (resistencias, capacitores, circuitos integrados).  
-- Usa la **herramienta de asistencia para soldar componentes SMD en EasyEDA Pro** para una colocación precisa.  
-- Luego suelda los **componentes de paso (through-hole)** como los cabezales de pines macho.  
-- Verifica dos veces los **componentes polarizados** (LEDs, diodos, ICs).  
-![Soldering Assistant](3.%20Docs/photos/soldering_assistant_tool.png)
+### 1. Suelda los componentes
 
----
+- Consulta la [lista de materiales (XLSX)](3.%20Docs/BOM_Board1_1_PCB2_2025-08-31.xlsx) y localiza cada pieza con el **asistente de soldadura de EasyEDA Pro**.
+- Empieza por los **componentes de montaje superficial (SMD)**. Comprueba la orientación de los LED, los diodos y los circuitos integrados antes de soldarlos.
+- Deja para el final los **componentes de orificio pasante**, como las tiras de pines macho.
 
-### 2. Grabar el Bootloader
-
-**¿Por qué?:** La placa recién soldada no tiene bootloader y no puede ejecutar sketchs.
-
-**Requisitos:** Arduino UNO, cable USB-C, Arduino IDE
-
-#### 2.1 Abrir ejemplo ISP
-- Arduino IDE → **File → Examples → 11.ArduinoISP → ArduinoISP**  
-![ISP Program](3.%20Docs/photos/isp_program.png)
-
-#### 2.2 Conectar UNO a la Placa (usando los pines impresos en el diseño de Nano)
-
-| Pin UNO | Pin de la Placa |
-|---------|-----------------|
-| D10     | RESET           |
-| D11     | D11             |
-| D12     | D12             |
-| D13     | D13             |
-| 5V      | 5V              |
-| GND     | GND             |
-
-![Connection Diagram](3.%20Docs/photos/nano_connected_to_uno.png)
-
-#### 2.3 Subir "Arduino as ISP" al UNO
-- Selecciona la placa **Arduino UNO** y el puerto COM correcto.  
-- Compila y sube el sketch **ArduinoISP**.
-
-#### 2.4 Grabar Bootloader
-- Mantén el UNO conectado a la placa y al PC.  
-- Arduino IDE → Placa: **Arduino Nano**, Procesador: **ATmega328P (Old Bootloader)**  
-- Haz clic en **Burn Bootloader**.  
-![Burn Bootloader](3.%20Docs/photos/burn_bootloader.png)  
-- Cuando la consola muestre `"avrdude done"`, el bootloader estará instalado.
+![Asistente de soldadura de EasyEDA Pro](3.%20Docs/photos/soldering_assistant_tool.png)
 
 ---
 
-### 3. Probar tu Placa
-- Abre el ejemplo **Blink** en Arduino IDE.  
-- Sube el código mediante el **cable USB-C**.  
-- El LED integrado en el **pin 13** debería parpadear:
+### 2. Graba el gestor de arranque
+
+Para cargar programas por USB-C en un ATmega328P sin programar, primero debes grabar el gestor de arranque (*bootloader*). En esta guía usarás una placa [Arduino Uno R3 como programador](https://support.arduino.cc/hc/en-us/articles/4841602539164-Burn-the-bootloader-on-UNO-Mega-and-classic-Nano-using-another-Arduino).
+
+Necesitarás la Uno con su cable USB, seis cables de conexión, un cable USB-C de datos para la Nano y el IDE de Arduino con el paquete **Arduino AVR Boards** instalado.
+
+#### 2.1 Carga ArduinoISP en la Uno
+
+1. Conecta la Uno al ordenador. En el IDE de Arduino, selecciona **Arduino Uno** y su puerto.
+2. Abre **Archivo → Ejemplos → 11.ArduinoISP → ArduinoISP** o usa el archivo [ArduinoISP.ino](2.%20Code/ArduinoISP/ArduinoISP.ino).
+3. Pulsa **Cargar** y espera a que termine la carga.
+
+![Ubicación del ejemplo ArduinoISP en el menú de ejemplos del IDE en inglés](3.%20Docs/photos/isp_program.png)
+
+#### 2.2 Conecta la Uno a la Nano
+
+Desconecta el cable USB de la Uno. Con ambas placas sin alimentación, conecta los seis cables siguiendo las etiquetas impresas en la Nano.
+
+| Pin de la Uno | Pin de la Nano |
+|-------------|----------------|
+| D10         | RST (RESET) |
+| D11         | D11 |
+| D12         | D12 |
+| D13         | D13 |
+| 5V          | 5V |
+| GND         | GND |
+
+![Placa Arduino Uno conectada a la Nano sobre una placa de pruebas](3.%20Docs/photos/nano_connected_to_uno.png)
+
+#### 2.3 Selecciona la Nano y el programador
+
+Vuelve a conectar solo la Uno al ordenador. La Uno alimentará la Nano a través del cable de 5 V. Mantén seleccionado el **puerto de la Uno**.
+
+1. En **Herramientas → Placa → Arduino AVR Boards**, selecciona **Arduino Nano**.
+2. En **Herramientas → Procesador** (*Processor*), selecciona **ATmega328P (Old Bootloader)**.
+3. En **Herramientas → Programador**, selecciona **Arduino as ISP**.
+
+#### 2.4 Graba el gestor de arranque en la Nano
+
+Elige **Herramientas → Grabar Bootloader** (*Tools → Burn Bootloader*) y espera a que el IDE confirme que la grabación se ha completado sin errores.
+
+La captura muestra el menú con **ATmega328P** seleccionado. Para esta guía, elige **ATmega328P (Old Bootloader)**.
+
+![Opción Burn Bootloader en el menú Tools del IDE en inglés](3.%20Docs/photos/burn_bootloader.png)
+
+---
+
+### 3. Prueba la placa
+
+1. Desconecta la Uno del ordenador y retira los cables que unen las dos placas. Conecta la Nano directamente al ordenador con el cable USB-C de datos.
+2. Selecciona el **puerto de la Nano**. Mantén seleccionados **Arduino Nano** y **ATmega328P (Old Bootloader)**.
+3. Abre **Archivo → Ejemplos → 01.Basics → Blink** o el archivo [Blink.ino](2.%20Code/Blink/Blink.ino) y pulsa **Cargar**.
+
+El LED integrado en el pin **D13** debería encenderse durante un segundo, apagarse durante otro y repetir el ciclo.
 
 ```cpp
 void setup() {
@@ -121,12 +136,12 @@ void loop() {
 
 ---
 
-### 4. ¡Ya estás listo!
+### 4. ¡Tu placa está lista!
 
-Tu **zhengbingquant_Nano_V1** ahora está completamente funcional. Con USB-C y compatibilidad con Arduino, está lista para tus experimentos, aprendizaje y proyectos.
+Si el LED parpadea como se indica, ya puedes cargar tus propios programas en la **zhengbingquant_Nano_V1** por USB-C.
 
 ---
 
-## Propósito
+## Objetivo del proyecto
 
-Este proyecto sirve como un primer paso para que los principiantes se sumerjan en el diseño de PCBs y la programación de microcontroladores. Cierra la brecha entre el aprendizaje de la electrónica y su aplicación práctica, mientras también sirve como base para futuros proyectos de ingeniería mecánica que integren electrónica.
+Con este proyecto puedes aprender a diseñar una placa de circuito impreso y a programar un microcontrolador mientras montas y pruebas tu propio circuito. La placa también puede servirte de base para futuros proyectos de ingeniería mecánica que incorporen electrónica.
